@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sathya Naryananan B | GTA Simulation Portfolio</title>
+    <meta name="description" content="Explore Sathya Naryananan B's Game Development & Full-Stack Web Development Portfolio through an authentic GTA open-world simulation!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Cinzel:wght@700;900&family=Pricedown&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. PREQUEL SCREEN: MAP SELECTION (GAME DEV vs FULL STACK) -->
+    <div id="map-select-screen" class="map-select-overlay">
+        <div class="map-select-container">
+            <div class="header-badge">★ GTA SIMULATION PORTFOLIO ★</div>
+            <h1 class="main-title">SATHYA <span class="highlight-title">METROPOLIS</span></h1>
+            <p class="subtitle">Select your exploration map to venture through Sathya's developer worlds</p>
+
+            <div class="map-cards-grid">
+                <!-- Map 1: Game Development Metropolis -->
+                <div id="card-map-gamedev" class="map-card selected">
+                    <div class="map-image-wrapper">
+                        <img src="assets/images/map_gamedev.jpg" alt="Map 1: Game Development Metropolis" class="map-banner-img">
+                        <span class="map-badge badge-gamedev">MAP 1: GAME DEVELOPMENT</span>
+                    </div>
+                    <div class="map-info">
+                        <h3 class="map-name">🎮 Game Development Metropolis</h3>
+                        <p class="map-desc">Unity Engine (2D & 3D), C# Game Mechanics, 3D Level Design & Haunted House Horror Game</p>
+                        
+                        <div class="map-features-list">
+                            <div class="map-feature-item"><span>🏚️ Haunted House (3D Horror Game in Unity)</span></div>
+                            <div class="map-feature-item"><span>🕹️ Gameplay Physics, Controllers & AI Nav</span></div>
+                            <div class="map-feature-item"><span>⚡ C# Object-Oriented Logic & Level Lighting</span></div>
+                            <div class="map-feature-item"><span>🏆 Unity 3D Stealth & C# Certifications</span></div>
+                        </div>
+                    </div>
+                    <button class="btn-select-map">SELECT MAP 1 (GAME DEV)</button>
+                </div>
+
+                <!-- Map 2: Full-Stack Dev Coastline -->
+                <div id="card-map-fullstack" class="map-card">
+                    <div class="map-image-wrapper">
+                        <img src="assets/images/map_fullstack.jpg" alt="Map 2: Full-Stack Dev Coastline" class="map-banner-img">
+                        <span class="map-badge badge-fullstack">MAP 2: FULL-STACK DEVELOPMENT</span>
+                    </div>
+                    <div class="map-info">
+                        <h3 class="map-name">🌐 Full-Stack Dev Coastline</h3>
+                        <p class="map-desc">MERN Stack, React.js Frontend, Node & Express RESTful APIs, MongoDB & GameHub Social Platform</p>
+                        
+                        <div class="map-features-list">
+                            <div class="map-feature-item"><span>🕹️ GameHub (Gamer Social Platform in MERN)</span></div>
+                            <div class="map-feature-item"><span>💻 React.js Dynamic UI Components & UX</span></div>
+                            <div class="map-feature-item"><span>🔌 Node.js & Express RESTful API Routing</span></div>
+                            <div class="map-feature-item"><span>🏆 Infosys Springboard MERN & API Honors</span></div>
+                        </div>
+                    </div>
+                    <button class="btn-select-map">SELECT MAP 2 (FULL STACK)</button>
+                </div>
+            </div>
+
+            <!-- Avatar Explorer Selection Bar -->
+            <div class="avatar-select-bar">
+                <span class="avatar-bar-label">Choose Explorer Avatar:</span>
+                <div class="avatar-toggle-group">
+                    <button id="btn-gender-male" class="btn-gender active">
+                        <img src="assets/images/male_explorer.jpg" alt="Male Explorer" class="mini-avatar">
+                        <span>👦 Male Explorer (Ren Gokul)</span>
+                    </button>
+                    <button id="btn-gender-female" class="btn-gender">
+                        <img src="assets/images/female_explorer.jpg" alt="Female Explorer" class="mini-avatar">
+                        <span>👧 Female Explorer (Aoi Maya)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Launch Button -->
+            <div class="launch-actions">
+                <button id="btn-launch-game" class="btn-launch-cta">
+                    ENTER GTA METROPOLIS ➔
+                </button>
+                <p class="controls-hint">⌨️ Controls: <strong>WASD / Arrow Keys</strong> to Move • <strong>Shift</strong> to Sprint • <strong>F</strong> to Drive Cars • <strong>E</strong> to Enter Buildings</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. GAME CANVAS LAYER -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 3. GTA SIMULATION HUD OVERLAY -->
+    <div id="game-hud" class="hud-overlay" style="display: none;">
+        <!-- Top Left: Sathya City Brand & Reputation Level -->
+        <div class="hud-top-left">
+            <div class="city-brand">
+                <span class="brand-title">SATHYA METROPOLIS</span>
+                <span id="respect-level" class="level-pill">LVL 1</span>
+            </div>
+            <div id="map-name-badge" class="active-map-pill">MAP 1: GAME DEV METROPOLIS</div>
+            <div class="xp-bar-container">
+                <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%;"></div>
+                <span id="xp-text" class="xp-text">0 / 1200 REP</span>
+            </div>
+        </div>
+
+        <!-- Top Right: Highway Map Switcher & Health -->
+        <div class="hud-top-right">
+            <button id="btn-transit-map" class="hud-transit-btn" title="Travel to the other developer map">
+                🌐 <span>SWITCH TO FULL-STACK MAP</span>
+            </button>
+            <div class="vital-bars">
+                <div class="vital-bar health"><div class="fill" style="width: 100%;"></div></div>
+                <div class="vital-bar armor"><div class="fill" style="width: 90%;"></div></div>
+            </div>
+        </div>
+
+        <!-- Bottom Left: Minimap & GPS Radar -->
+        <div class="hud-bottom-left">
+            <div class="minimap-wrapper">
+                <canvas id="minimap-canvas" width="160" height="160"></canvas>
+                <div class="minimap-label">GTA GPS</div>
+            </div>
+        </div>
+
+        <!-- Center: Floating Interaction Prompt -->
+        <div id="interaction-prompt" class="interaction-prompt" style="display: none;">
+            <div class="key-badge"><span id="prompt-key">E</span></div>
+            <span id="prompt-text">ENTER BUILDING</span>
+        </div>
+
+        <!-- Center Bottom: Speedometer (when driving) -->
+        <div id="speedometer" class="speedometer-box" style="display: none;">
+            <span class="speed-icon">🏎️</span>
+            <span id="speed-value" class="speed-val">0 MPH</span>
+        </div>
+
+        <!-- Bottom Right: GTA Radio, Fast Recruiter Toggle & Phone -->
+        <div class="hud-bottom-right">
+            <div id="radio-widget" class="radio-widget" title="Click to Change Radio Station">
+                <span class="radio-icon">📻</span>
+                <div class="radio-info">
+                    <small>GTA RADIO</small>
+                    <strong id="radio-station-name">Los Santos Groove</strong>
+                </div>
+            </div>
+
+            <div class="hud-action-buttons">
+                <button id="btn-toggle-phone" class="hud-btn hud-btn-phone" title="Open iFruit Smartphone (TAB)">
+                    📱 <span>PHONE</span>
+                </button>
+                <button id="btn-toggle-recruiter" class="hud-btn hud-btn-recruiter" title="Recruiter 1-Click Clean Mode">
+                    📄 <span>RECRUITER VIEW</span>
+                </button>
+                <button id="btn-mute-sound" class="hud-btn hud-btn-audio">
+                    🔊 <span>AUDIO ON</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. NOTIFICATION TOAST -->
+    <div id="hud-notification" class="hud-toast">
+        <strong id="notif-title">MISSION ALERT</strong>
+        <p id="notif-message">Explore the city districts to unlock Sathya's developer achievements.</p>
+    </div>
+
+    <!-- 5. GTA MISSION PASSED BANNER -->
+    <div id="mission-passed-banner" class="mission-passed-overlay">
+        <div class="banner-box">
+            <h1 class="mp-title">MISSION PASSED!</h1>
+            <h3 id="banner-mission-title" class="mp-mission-name">LOCATION DISCOVERED</h3>
+            <p id="banner-mission-sub" class="mp-respect">+150 REPUTATION GAINED</p>
+        </div>
+    </div>
+
+    <!-- 6. MOBILE ON-SCREEN CONTROLS -->
+    <div id="mobile-controls" class="mobile-controls-container">
+        <div id="virtual-joystick" class="virtual-joystick">
+            <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="mobile-action-buttons">
+            <button id="mobile-btn-action" class="mobile-btn">E (ENTER)</button>
+            <button id="mobile-btn-drive" class="mobile-btn">F (DRIVE)</button>
+            <button id="mobile-btn-sprint" class="mobile-btn">⚡ (SPRINT)</button>
+        </div>
+    </div>
+
+    <!-- 7. DISTRICT DETAIL MODAL (PROJECTS, SKILLS, CERTS, BIO) -->
+    <div id="detail-modal" class="detail-modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <span id="modal-badge" class="district-badge">DISTRICT</span>
+                    <h2 id="modal-title" class="modal-heading">District Title</h2>
+                </div>
+                <button id="btn-close-modal" class="btn-modal-close">✕</button>
+            </div>
+            <div id="modal-body" class="modal-content-scroll">
+                <!-- Injected dynamically by ui.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. iFRUIT SMARTPHONE OVERLAY -->
+    <div id="phone-modal" class="phone-modal-overlay">
+        <div class="phone-frame">
+            <div class="phone-speaker"></div>
+            <div class="phone-header">
+                <span class="phone-time">10:45 AM</span>
+                <span class="phone-carrier">SATHYA-5G 📶</span>
+                <button id="btn-close-phone" class="phone-close-btn">✕</button>
+            </div>
+            <div class="phone-apps-bar">
+                <button class="phone-tab-btn active" onclick="window.gameInstance && window.gameInstance.ui.renderPhoneApp('quests')">📍 MISSIONS</button>
+                <button class="phone-tab-btn" onclick="window.gameInstance && window.gameInstance.ui.renderPhoneApp('contacts')">📞 CONTACTS</button>
+            </div>
+            <div id="phone-app-content" class="phone-body">
+                <!-- Injected dynamically -->
+            </div>
+            <div class="phone-home-bar" onclick="window.gameInstance && window.gameInstance.ui.togglePhone(false)"></div>
+        </div>
+    </div>
+
+    <!-- 9. RECRUITER 1-CLICK INSTANT RESUME VIEW -->
+    <div id="recruiter-view" class="recruiter-view-overlay">
+        <div class="recruiter-container">
+            <div class="recruiter-topbar">
+                <span class="recruiter-tag">★ RECRUITER FAST VIEW MODE ★</span>
+                <div class="recruiter-actions">
+                    <button class="btn-recruiter-print" onclick="window.print()">🖨️ PRINT RESUME (PDF)</button>
+                    <button id="btn-close-recruiter" class="btn-recruiter-close">✕ BACK TO GAME</button>
+                </div>
+            </div>
+            <div id="recruiter-content-body" class="recruiter-content">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
