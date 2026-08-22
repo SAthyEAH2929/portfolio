@@ -1,4 +1,4 @@
-# 🎮 Sathya Naryananan B — GTA Simulation Portfolio
+# 🎮 Sathya Naryananan B — Portfolio Phase 1
 
 An interactive, responsive **GTA Open World Simulation Portfolio** for **Sathya Naryananan B** (Game Developer & Full-Stack Developer).
 
