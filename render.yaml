@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sathya-portfolio
+    env: static
+    buildCommand: ""
+    staticPublishPath: .

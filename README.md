@@ -24,40 +24,76 @@ An interactive, responsive **GTA Open World Simulation Portfolio** for **Sathya 
 
 ---
 
-## 🚀 How to Host This Portfolio (Free & Fast)
+## 🚀 Deployment Guide (Vercel & Render)
 
-### Option 1: GitHub Pages (Recommended)
+This project is a high-performance, purely client-side web application. It requires zero server build steps and can be hosted completely **free** on both **Vercel** and **Render**.
 
-1. Create a new repository on [GitHub](https://github.com/new) named `portfolio` or `sathyagokul.github.io`.
-2. Push this repository to GitHub:
+---
+
+### ⚡ Deploying to Vercel (Fast & Global CDN)
+
+#### Method 1: Via Vercel Dashboard (Recommended)
+1. Push your latest changes to GitHub:
    ```bash
-   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/portfolio.git
-   git branch -M main
-   git push -u origin main
+   git add .
+   git commit -m "Add Vercel and Render configs"
+   git push origin main
    ```
-3. In your GitHub repository:
+2. Go to [vercel.com](https://vercel.com) and log in with your **GitHub** account.
+3. On your dashboard, click **"Add New..."** ➔ **"Project"**.
+4. Find the **`portfolio`** repository (or `SAthyEAH2929/portfolio`) and click **"Import"**.
+5. Configure Project Settings:
+   - **Framework Preset**: `Other` (or auto-detected)
+   - **Root Directory**: `./` (leave default)
+   - **Build Command**: *(leave empty)*
+   - **Output Directory**: *(leave empty / root)*
+6. Click **"Deploy"**.
+7. In ~15 seconds, your portfolio will be live at `https://portfolio-<your-username>.vercel.app` with free automated SSL and global CDN!
+
+#### Method 2: Via Vercel CLI (Terminal)
+Run the following command in this directory:
+```bash
+npx vercel
+```
+- Log in if prompted.
+- Follow the interactive prompts (press Enter to accept defaults).
+- For production deployment:
+```bash
+npx vercel --prod
+```
+
+---
+
+### 🌐 Deploying to Render (Free Static Site)
+
+#### Method 1: Via Render Dashboard (Static Site)
+1. Go to [dashboard.render.com](https://dashboard.render.com) and log in with **GitHub**.
+2. Click the **"New +"** button at the top right and select **"Static Site"**.
+3. Under **"Connect a repository"**, select your **`SAthyEAH2929/portfolio`** repository.
+4. Fill in the deployment details:
+   - **Name**: `sathya-portfolio` (or your preferred name)
+   - **Branch**: `main`
+   - **Root Directory**: *(leave blank)*
+   - **Build Command**: *(leave blank)*
+   - **Publish Directory**: `.` (or `./`)
+5. Click **"Create Static Site"**.
+6. Render will immediately deploy your portfolio. Your live URL will be `https://sathya-portfolio.onrender.com`.
+
+#### Method 2: Via Render Blueprints (`render.yaml`)
+This repository includes a pre-configured `render.yaml`.
+1. In the Render Dashboard, click **"New +"** ➔ **"Blueprint"**.
+2. Select your repository `SAthyEAH2929/portfolio`.
+3. Click **"Apply"** — Render will automatically read `render.yaml` and provision your static site instantly.
+
+---
+
+### 🐙 Deploying to GitHub Pages (Alternative)
+
+1. In your GitHub repository:
    - Go to **Settings** > **Pages** (in the left sidebar).
-   - Under **Build and deployment** > **Branch**, select `main` and root `/`, then click **Save**.
-4. Your portfolio will be live at:
-   `https://YOUR_GITHUB_USERNAME.github.io/portfolio/`
-
----
-
-### Option 2: Vercel (Instant Deploy)
-
-1. Go to [Vercel](https://vercel.com) and sign in with GitHub.
-2. Click **"Add New..."** > **"Project"**.
-3. Import your GitHub `portfolio` repository.
-4. Click **Deploy**.
-5. Your portfolio is live with a free custom SSL domain (`https://your-name.vercel.app`)!
-
----
-
-### Option 3: Netlify (Drag & Drop or Git)
-
-1. Go to [Netlify Drop](https://app.netlify.com/drop).
-2. Simply drag and drop this `Portfolio` folder into the upload box.
-3. Your site is live immediately!
+   - Under **Build and deployment** > **Branch**, select `main` and folder `/ (root)`, then click **Save**.
+2. Your portfolio will be live at:
+   `https://SAthyEAH2929.github.io/portfolio/`
 
 ---
 
@@ -68,3 +104,4 @@ Run with any local static server:
 npx serve -l 3000
 ```
 Open `http://localhost:3000` in your browser.
+
